@@ -185,10 +185,13 @@ func runInit() error {
 		return err
 	}
 
-	target := filepath.Join(absDir, config.ProjectConfigName)
-	if _, err := os.Stat(target); err == nil {
-		return fmt.Errorf("%s already exists", target)
+	for _, name := range []string{config.ProjectConfigName, config.LegacyProjectConfigName} {
+		path := filepath.Join(absDir, name)
+		if _, err := os.Stat(path); err == nil {
+			return fmt.Errorf("%s already exists", path)
+		}
 	}
+	target := filepath.Join(absDir, config.ProjectConfigName)
 
 	reader := bufio.NewReader(os.Stdin)
 
