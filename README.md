@@ -310,7 +310,7 @@ landfall deploy --env prod
 
 | Command | Description |
 |---------|-------------|
-| `landfall init` | Create `landfall.toml` |
+| `landfall init` | Create `landfall.toml` unless this directory already contains it or a legacy `vpsdeploy.toml` |
 | `landfall bootstrap --env prod` | One-time VPS app setup |
 | `landfall bootstrap --env prod --caddy` | Bootstrap + Caddy HTTPS |
 | `landfall deploy --env prod` | Pull, build, restart, health check |
